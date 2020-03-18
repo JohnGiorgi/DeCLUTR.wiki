@@ -92,3 +92,12 @@ allennlp train $CONFIG_FILEPATH \
 	--serialization-dir $SERIALIZED_DIR \
 	--include-package t2t
 ```
+
+## Evaluation
+
+There are two options for evaluation:
+
+1. Evaluate the model directly against SentEval
+2. Use the model for bulk prediction (i.e., embed unseen text).
+
+Both of these options are explained in the README.
