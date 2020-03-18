@@ -14,7 +14,9 @@ The following bash script can be saved to `setup.sh` and run on a Compute Canada
 
 ```bash
 #!/bin/bash
-ENV="$HOME/t2t"
+
+PROJECT_NAME="t2t"
+ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH/t2t"
 mkdir -p $WORK
 ​
@@ -46,7 +48,7 @@ pip install --editable .
 
 Once `setup.sh` has been run successfully, you can submit `train.sh` to train the model. Note that all hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`, and all output will be saved to `$OUTPUT`. Tensorboard logs exist at `$OUTPUT/log`, so you can call `tensorboard --log-dir $OUTPUT/log` to view them.
 
-> Note: because compute nodes are airgapped, you will need to copy `$OUTPUT/log` to a login node, or your local computer, before calling tensorflow.
+> Note: because compute nodes are air-gapped, you will need to copy `$OUTPUT/log` to a login node, or your local computer, before calling tensorflow.
 
 ***
 
