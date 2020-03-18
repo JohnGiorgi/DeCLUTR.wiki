@@ -46,9 +46,12 @@ pip install --editable .
 
 ## Training
 
-Once `setup.sh` has been run successfully, you can submit `train.sh` to train the model. Note that all hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`, and all output will be saved to `$OUTPUT`. Tensorboard logs exist at `$OUTPUT/log`, so you can call `tensorboard --log-dir $OUTPUT/log` to view them.
+Once `setup.sh` has been run successfully, the script `train.sh` can be submitted with `sbatch train.sh` in order to schedule a job. A few things of note:
 
-> Note: because compute nodes are air-gapped, you will need to copy `$OUTPUT/log` to a login node, or your local computer, before calling tensorflow.
+- All hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`. If you want to make quick changes at the command line, you can use `--overrides`, e.g. `--overrides '{"data_loader.batch_size": 16}` to modify the config in place.
+- All output is saved to `$OUTPUT`.
+- Tensorboard logs exist at `$OUTPUT/log`, so you can call `tensorboard --log-dir $OUTPUT/log` to view them. Note however, that the compute nodes are air-gapped, so you will need to copy `$OUTPUT/log` to a login node, or your local computer, before running `tensorboard`.
+- In `train.sh`, there is an example call with `salloc`, which you can use to request the job _interactively_ (for things like debugging). These jobs should be short.
 
 ***
 
