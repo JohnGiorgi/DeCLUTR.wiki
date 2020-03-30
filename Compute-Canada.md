@@ -28,7 +28,7 @@ source $ENV/bin/activate
 pip install --no-index --upgrade pip
 ​
 # (TEMP) Install Transformers manually
-pip install transformers==2.3.0
+pip install transformers
 ​
 # Install AllenNLP from source
 cd $WORK
