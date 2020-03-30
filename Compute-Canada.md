@@ -68,7 +68,7 @@ Once `setup.sh` has been run successfully, the script `train.sh` can be submitte
 #SBATCH --job-name=t2t-train
 # Emails me when job starts, ends or fails
 #SBATCH --mail-user=user@example.com
-#SBATCH --mail-type=FAIL
+#SBATCH --mail-type=END,FAIL
 # Use this command to run the same job interactively
 # salloc --mem=32G --cpus-per-task=10 --gres=gpu:1 --time=3:00:00
 ​
@@ -95,9 +95,43 @@ allennlp train $CONFIG_FILEPATH \
 
 ## Evaluation
 
-There are two options for evaluation:
+To evaluate on SentEval, you will first need to [install it](https://github.com/facebookresearch/SentEval). Then set `SENTEVAL_DIR` and `SERIALIZED_DIR`, the path to the serialized AllenNLP model you want to evaluate, in the following script.
 
-1. Evaluate the model directly against SentEval
-2. Use the model for bulk prediction (i.e., embed unseen text).
+A file, `senteval_results.json` will be saved to `SERIALIZED_DIR`. This JSON contains detailed scores from each task along with aggregate scores (`aggregate_dev_score`, `aggregate_test_score`).
 
-Both of these options are explained in the README.
+```bash
+#!/bin/bash
+# Requested resources
+#SBATCH --mem=12G
+#SBATCH --cpus-per-task=8
+#SBATCH --gres=gpu:1
+# Wall time and job details
+#SBATCH --time=7:00:00
+#SBATCH --job-name=senteval-allennlp
+# Emails me when job starts, ends or fails
+#SBATCH --mail-user=user@example.com
+#SBATCH --mail-type=END,FAIL
+# Use this command to run the same job interactively
+# salloc --mem=12G --cpus-per-task=8 --gres=gpu:1 --time=3:00:00
+
+PROJECT_NAME="t2t"
+ENV="$HOME/$PROJECT_NAME"
+OUTPUT="$SCRATCH/$PROJECT_NAME"
+WORK="$SCRATCH/$PROJECT_NAME"
+
+# Set path to AllenNLP archive and SentEval
+SENTEVAL_DIR="SentEval"
+SERIALIZED_DIR=""
+
+# Load the required modules and activate the environment 
+module load python/3.7 cuda/10.1
+source $ENV/bin/activate
+cd $WORK
+
+# Run the job
+python scripts/run_senteval.py allennlp $SENTEVAL_DIR $SERIALIZED_DIR "contrastive" \
+	--output-filepath $SERIALIZED_DIR/senteval_results.json \
+	--cuda-device 0 \
+	--include-package t2t \
+	--verbose
+```
