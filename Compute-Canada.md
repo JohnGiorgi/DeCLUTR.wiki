@@ -99,6 +99,10 @@ To evaluate on SentEval, you will first need to [install it](https://github.com/
 
 A file, `senteval_results.json` will be saved to `SERIALIZED_DIR`. This JSON contains detailed scores from each task along with aggregate scores.
 
+***
+
+`run_senteval_allennlp.sh`
+
 ```bash
 #!/bin/bash
 # Requested resources
