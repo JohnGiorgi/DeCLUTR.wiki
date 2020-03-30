@@ -43,10 +43,33 @@ git clone https://github.com/JohnGiorgi/t2t.git
 cd t2t
 pip install --editable .
 ```
+***
+
+There is one final step: because the _compute_ nodes are air-gapped, you must download the pre-trained model on a _login_ node. To do this, run the following:
+
+```bash
+PROJECT_NAME="t2t"
+ENV="$HOME/$PROJECT_NAME"
+OUTPUT="$SCRATCH/$PROJECT_NAME"
+WORK="$SCRATCH/$PROJECT_NAME"
+module load python/3.7 cuda/10.1
+source $ENV/bin/activate
+cd $WORK
+python
+>>> from transformers import AutoModel, AutoTokenizer
+>>> pretrained_transformer_model_name = "distilroberta-base"
+>>> model = AutoModel.from_pretrained(pretrained_transformer_model_name)
+>>> tokenizer = AutoModel.from_pretrained(pretrained_transformer_model_name)
+>>> exit()
+```
+
+this will download and cache the weights of the chosen `pretrained_transformer_model_name`. See [here](https://huggingface.co/models) for an up-to-date list of pre-trained checkpoints.
 
 ## Training
 
-Once `setup.sh` has been run successfully, the script `train.sh` can be submitted with `sbatch train.sh` in order to schedule a job. A few things of note:
+Once `setup.sh` has been run successfully, the script `train.sh` can be submitted with `sbatch train.sh` in order to schedule a job.
+
+A few things of note:
 
 - All hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`. If you want to make quick changes at the command line, you can use `--overrides`, e.g. `--overrides '{"data_loader.batch_size": 16}` to modify the config in place.
 - All output is saved to `$OUTPUT`.
