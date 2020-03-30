@@ -97,7 +97,7 @@ allennlp train $CONFIG_FILEPATH \
 
 To evaluate on SentEval, you will first need to [install it](https://github.com/facebookresearch/SentEval). Then set `SENTEVAL_DIR` and `SERIALIZED_DIR`, the path to the serialized AllenNLP model you want to evaluate, in the following script.
 
-A file, `senteval_results.json` will be saved to `SERIALIZED_DIR`. This JSON contains detailed scores from each task along with aggregate scores (`aggregate_dev_score`, `aggregate_test_score`).
+A file, `senteval_results.json` will be saved to `SERIALIZED_DIR`. This JSON contains detailed scores from each task along with aggregate scores.
 
 ```bash
 #!/bin/bash
