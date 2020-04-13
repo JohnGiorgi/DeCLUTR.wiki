@@ -27,14 +27,10 @@ virtualenv --no-download $ENV
 source $ENV/bin/activate
 pip install --no-index --upgrade pip
 ​
-# (TEMP) Install Transformers manually
-pip install transformers
-​
 # Install AllenNLP from source
 cd $WORK
 git clone https://github.com/allenai/allennlp.git
 cd allennlp
-# *YOU NEED TO VIM SETUP.PY AND COMMENT OUT THE "TRANSFORMERS" DEPENDENCY*
 pip install --editable .
 cd ../
 ​
