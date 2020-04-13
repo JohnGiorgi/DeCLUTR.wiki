@@ -156,9 +156,10 @@ source $ENV/bin/activate
 cd $WORK
 
 # Run the job
-python scripts/run_senteval.py allennlp $SENTEVAL_DIR $SERIALIZED_DIR "contrastive" \
+python scripts/run_senteval.py allennlp $SENTEVAL_DIR $SERIALIZED_DIR \
 	--output-filepath $SERIALIZED_DIR/senteval_results.json \
 	--cuda-device 0 \
+        --predictor-name "contrastive" \
 	--include-package t2t \
 	--verbose
 ```
