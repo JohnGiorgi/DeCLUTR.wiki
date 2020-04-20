@@ -79,17 +79,17 @@ A few things of note:
 ```bash
 #!/bin/bash
 # Requested resources
-#SBATCH --mem=32G
-#SBATCH --cpus-per-task=10
+#SBATCH --mem=24G
+#SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:1
 # Wall time and job details
-#SBATCH --time=24:00:00
+#SBATCH --time=7:00:00
 #SBATCH --job-name=t2t-train
 # Emails me when job starts, ends or fails
 #SBATCH --mail-user=user@example.com
 #SBATCH --mail-type=END,FAIL
 # Use this command to run the same job interactively
-# salloc --mem=32G --cpus-per-task=10 --gres=gpu:1 --time=3:00:00
+# salloc --mem=24G --cpus-per-task=8 --gres=gpu:1 --time=3:00:00
 ​
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
@@ -125,17 +125,17 @@ A file, `senteval_results.json` will be saved to `SERIALIZED_DIR`. This JSON con
 ```bash
 #!/bin/bash
 # Requested resources
-#SBATCH --mem=12G
+#SBATCH --mem=36G
 #SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:1
 # Wall time and job details
-#SBATCH --time=7:00:00
+#SBATCH --time=5:00:00
 #SBATCH --job-name=senteval-allennlp
 # Emails me when job starts, ends or fails
 #SBATCH --mail-user=user@example.com
 #SBATCH --mail-type=END,FAIL
 # Use this command to run the same job interactively
-# salloc --mem=12G --cpus-per-task=8 --gres=gpu:1 --time=3:00:00
+# salloc --mem=36G --cpus-per-task=8 --gres=gpu:1 --time=3:00:00
 
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
