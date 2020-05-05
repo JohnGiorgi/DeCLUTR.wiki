@@ -15,7 +15,6 @@ The following bash script can be saved to `setup.sh` and run on a Compute Canada
 
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
-WORK="$SCRATCH/t2t"
 ​
 module load python/3.7 cuda/10.1
 # if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
@@ -45,13 +44,11 @@ There is one final step: because the _compute_ nodes are air-gapped, you must do
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
 OUTPUT="$SCRATCH/$PROJECT_NAME"
-WORK="$SCRATCH/$PROJECT_NAME"
 
 module load python/3.7 cuda/10.1
 # if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 
 source $ENV/bin/activate
-cd $WORK
 
 python
 >>> from transformers import AutoModel, AutoTokenizer
@@ -67,13 +64,18 @@ this will download and cache the weights of the chosen `pretrained_transformer_m
 
 To install [NVIDIAs Apex](https://github.com/NVIDIA/apex) and take advantage of mixed precision training, submit the following script with `sbatch install_apex.sh`
 
+> Note, different clusters have different GPUs available, and you need to choose this with the `#SBATCH --gres` command. See [here](https://docs.computecanada.ca/wiki/Using_GPUs_with_Slurm) for detailed instructions.
+
 ---
-```
+
+`install_apex.sh`
+
+```bash
 #!/bin/bash
 # Requested resources
 #SBATCH --mem=8G
 #SBATCH --cpus-per-task=1
-#SBATCH --gres=gpu:v100l:1
+#SBATCH --gres=gpu:1
 # Wall time and job details
 #SBATCH --time=1:00:00
 #SBATCH --job-name=install-apex
@@ -105,6 +107,7 @@ A few things of note:
 - All output is saved to `$OUTPUT`.
 - Tensorboard logs exist at `$OUTPUT/log`, so you can call `tensorboard --log-dir $OUTPUT/log` to view them. Note however, that the compute nodes are air-gapped, so you will need to copy `$OUTPUT/log` to a login node, or your local computer, before running `tensorboard`.
 - In `train.sh`, there is an example call with `salloc`, which you can use to request the job _interactively_ (for things like debugging). These jobs should be short.
+- Different clusters have different GPUs available, and you need to choose this with the `#SBATCH --gres` command. See [here](https://docs.computecanada.ca/wiki/Using_GPUs_with_Slurm) for detailed instructions.
 
 ***
 
