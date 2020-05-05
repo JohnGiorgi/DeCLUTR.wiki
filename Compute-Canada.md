@@ -38,7 +38,7 @@ pip install --editable .
 ```
 ***
 
-There is one final step: because the _compute_ nodes are air-gapped, you must download the pre-trained model on a _login_ node. To do this, run the following:
+There is one final step: because some clusters _compute_ nodes are air-gapped, you must download the pre-trained model on a _login_ node. To do this, run the following:
 
 ```bash
 PROJECT_NAME="t2t"
@@ -88,7 +88,7 @@ ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH"
 
 module load python/3.7 httpproxy cuda/10.1
-# if on cedar: module load python/3.7 httpproxy nixpkgs/16.09 intel/2019.3 cuda/10.1
+# if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 source "$ENV/bin/activate"
 cd $WORK
 
