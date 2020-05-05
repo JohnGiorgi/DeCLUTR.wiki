@@ -54,6 +54,7 @@ module load python/3.7 cuda/10.1
 
 source $ENV/bin/activate
 cd $WORK
+
 python
 >>> from transformers import AutoModel, AutoTokenizer
 >>> pretrained_transformer_model_name = "distilroberta-base"
