@@ -18,7 +18,6 @@ The following bash script can be saved to `setup.sh` and run on a Compute Canada
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH/t2t"
-mkdir -p $WORK
 ​
 module load python/3.7 cuda/10.1
 ​
@@ -28,7 +27,7 @@ source $ENV/bin/activate
 pip install --no-index --upgrade pip
 ​
 # Install AllenNLP from source
-cd $WORK
+cd $SCRATCH
 git clone https://github.com/allenai/allennlp.git
 cd allennlp
 pip install --editable .
