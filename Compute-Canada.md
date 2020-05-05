@@ -141,6 +141,7 @@ SERIALIZED_DIR="$OUTPUT/tmp"
 ​
 # Load the required modules and activate the environment
 module load python/3.7 cuda/10.1
+# if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 source "$ENV/bin/activate"
 cd $WORK
 ​
@@ -186,6 +187,7 @@ SERIALIZED_DIR=""
 
 # Load the required modules and activate the environment 
 module load python/3.7 cuda/10.1
+# if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 source $ENV/bin/activate
 cd $WORK
 
