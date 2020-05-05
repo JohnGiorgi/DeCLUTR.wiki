@@ -20,6 +20,7 @@ ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH/t2t"
 ​
 module load python/3.7 cuda/10.1
+# if on cedar: module load python/3.7 cuda/10
 ​
 # Create and activate a virtual environment
 virtualenv --no-download $ENV
@@ -47,7 +48,10 @@ PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
 OUTPUT="$SCRATCH/$PROJECT_NAME"
 WORK="$SCRATCH/$PROJECT_NAME"
+
 module load python/3.7 cuda/10.1
+# if on cedar: module load python/3.7 cuda/10
+
 source $ENV/bin/activate
 cd $WORK
 python
