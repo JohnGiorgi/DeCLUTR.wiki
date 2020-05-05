@@ -70,7 +70,7 @@ Once `setup.sh` has been run successfully, the script `train.sh` can be submitte
 
 A few things of note:
 
-- All hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`. If you want to make quick changes at the command line, you can use `--overrides`, e.g. `--overrides '{"data_loader.batch_size": 16}` to modify the config in place.
+- All hyperparameters are selected in the JSON file at `$CONFIG_FILEPATH`. If you want to make quick changes at the command line, you can use `--overrides`, e.g. `--overrides "{'data_loader.batch_size': 16}"` to modify the config in place.
 - All output is saved to `$OUTPUT`.
 - Tensorboard logs exist at `$OUTPUT/log`, so you can call `tensorboard --log-dir $OUTPUT/log` to view them. Note however, that the compute nodes are air-gapped, so you will need to copy `$OUTPUT/log` to a login node, or your local computer, before running `tensorboard`.
 - In `train.sh`, there is an example call with `salloc`, which you can use to request the job _interactively_ (for things like debugging). These jobs should be short.
