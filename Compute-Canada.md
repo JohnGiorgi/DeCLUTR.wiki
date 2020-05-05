@@ -48,7 +48,7 @@ OUTPUT="$SCRATCH/$PROJECT_NAME"
 WORK="$SCRATCH/$PROJECT_NAME"
 
 module load python/3.7 cuda/10.1
-# if on cedar: module load python/3.7 cuda/10
+# if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 
 source $ENV/bin/activate
 cd $WORK
@@ -65,14 +65,14 @@ this will download and cache the weights of the chosen `pretrained_transformer_m
 
 ### Install APEX
 
-To install NVIDIAs APEX and take advantage of mixed precision training, submit the following script with `sbatch`
+To install [NVIDIAs Apex](https://github.com/NVIDIA/apex) and take advantage of mixed precision training, submit the following script with `sbatch install_apex.sh`
 
 ---
 ```
 #!/bin/bash
 # Requested resources
 #SBATCH --mem=8G
-#SBATCH --cpus-per-task=2
+#SBATCH --cpus-per-task=1
 #SBATCH --gres=gpu:v100l:1
 # Wall time and job details
 #SBATCH --time=1:00:00
@@ -83,12 +83,14 @@ To install NVIDIAs APEX and take advantage of mixed precision training, submit t
 
 PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
-WORK="$SCRATCH/apex"
+WORK="$SCRATCH"
 
-module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
+module load python/3.7 httpproxy nixpkgs/16.09 intel/2019.3 cuda/10.1
 source "$ENV/bin/activate"
 cd $WORK
 
+git clone https://github.com/NVIDIA/apex
+cd apex
 pip install -v --no-cache-dir --global-option="--cpp_ext" --global-option="--cuda_ext" ./
 ```
 ---
