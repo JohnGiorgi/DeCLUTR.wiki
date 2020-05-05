@@ -4,7 +4,7 @@ This page serves as internal documentation for setting up the project on one of 
 
 ## Install
 
-The following bash script can be saved to `setup.sh` and run on a Compute Canada cluster to set the project up. Once the script has completed running, you will have installed the project and all dependencies to `$WORK`, and the virtual environment you created at `$ENV` will be active.
+The following bash script can be saved to `setup.sh` and run on a Compute Canada cluster to set the project up. Once the script has completed running, you will have installed the project and all dependencies to `$SCRATCH`, and the virtual environment you created at `$ENV` will be active.
 
 > Note: For the time being, you will need to comment out the `transformers` dependency of the `setup.py` file of AllenNLP before calling `pip install --editable .`
 
@@ -64,6 +64,36 @@ python
 ```
 
 this will download and cache the weights of the chosen `pretrained_transformer_model_name`. See [here](https://huggingface.co/models) for an up-to-date list of pre-trained checkpoints.
+
+### Install APEX
+
+To install NVIDIAs APEX and take advantage of mixed precision training, submit the following script with `sbatch`
+
+---
+```
+#!/bin/bash
+# Requested resources
+#SBATCH --mem=8G
+#SBATCH --cpus-per-task=2
+#SBATCH --gres=gpu:v100l:1
+# Wall time and job details
+#SBATCH --time=1:00:00
+#SBATCH --job-name=install-apex
+# Emails me when job starts, ends or fails
+#SBATCH --mail-user=johnmgiorgi@gmail.com
+#SBATCH --mail-type=END,FAIL
+
+PROJECT_NAME="t2t"
+ENV="$HOME/$PROJECT_NAME"
+WORK="$SCRATCH/apex"
+
+module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
+source "$ENV/bin/activate"
+cd $WORK
+
+pip install -v --no-cache-dir --global-option="--cpp_ext" --global-option="--cuda_ext" ./
+```
+---
 
 ## Training
 
