@@ -80,7 +80,7 @@ To install [NVIDIAs Apex](https://github.com/NVIDIA/apex) and take advantage of 
 #SBATCH --time=0:30:00
 #SBATCH --job-name=install-apex
 # Emails me when job starts, ends or fails
-#SBATCH --mail-user=johnmgiorgi@gmail.com
+#SBATCH --mail-user=user@example.com
 #SBATCH --mail-type=END,FAIL
 
 PROJECT_NAME="t2t"
