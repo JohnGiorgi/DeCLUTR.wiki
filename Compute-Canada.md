@@ -73,11 +73,11 @@ To install [NVIDIAs Apex](https://github.com/NVIDIA/apex) and take advantage of 
 ```bash
 #!/bin/bash
 # Requested resources
-#SBATCH --mem=8G
+#SBATCH --mem=2G
 #SBATCH --cpus-per-task=1
 #SBATCH --gres=gpu:1
 # Wall time and job details
-#SBATCH --time=1:00:00
+#SBATCH --time=0:30:00
 #SBATCH --job-name=install-apex
 # Emails me when job starts, ends or fails
 #SBATCH --mail-user=johnmgiorgi@gmail.com
@@ -87,7 +87,8 @@ PROJECT_NAME="t2t"
 ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH"
 
-module load python/3.7 httpproxy nixpkgs/16.09 intel/2019.3 cuda/10.1
+module load python/3.7 httpproxy cuda/10.1
+# if on cedar: module load python/3.7 httpproxy nixpkgs/16.09 intel/2019.3 cuda/10.1
 source "$ENV/bin/activate"
 cd $WORK
 
