@@ -6,8 +6,6 @@ This page serves as internal documentation for setting up the project on one of 
 
 The following bash script can be saved to `setup.sh` and run on a Compute Canada cluster to set the project up. Once the script has completed running, you will have installed the project and all dependencies to `$SCRATCH`, and the virtual environment you created at `$ENV` will be active.
 
-> Note: For the time being, you will need to comment out the `transformers` dependency of the `setup.py` file of AllenNLP before calling `pip install --editable .`
-
 ***
 
 `setup.sh`
