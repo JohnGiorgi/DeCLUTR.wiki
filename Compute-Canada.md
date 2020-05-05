@@ -20,7 +20,7 @@ ENV="$HOME/$PROJECT_NAME"
 WORK="$SCRATCH/t2t"
 ​
 module load python/3.7 cuda/10.1
-# if on cedar: module load python/3.7 cuda/10
+# if on cedar: module load python/3.7 nixpkgs/16.09 intel/2019.3 cuda/10.1
 ​
 # Create and activate a virtual environment
 virtualenv --no-download $ENV
