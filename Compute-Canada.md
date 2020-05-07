@@ -73,7 +73,7 @@ To install [NVIDIAs Apex](https://github.com/NVIDIA/apex) and take advantage of 
 ```bash
 #!/bin/bash
 # Requested resources
-#SBATCH --mem=2G
+#SBATCH --mem=16G
 #SBATCH --cpus-per-task=1
 #SBATCH --gres=gpu:1
 # Wall time and job details
