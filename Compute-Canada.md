@@ -54,7 +54,7 @@ python
 >>> from transformers import AutoModel, AutoTokenizer
 >>> pretrained_transformer_model_name = "distilroberta-base"
 >>> model = AutoModel.from_pretrained(pretrained_transformer_model_name)
->>> tokenizer = AutoModel.from_pretrained(pretrained_transformer_model_name)
+>>> tokenizer = AutoTokenizer.from_pretrained(pretrained_transformer_model_name)
 >>> exit()
 ```
 
