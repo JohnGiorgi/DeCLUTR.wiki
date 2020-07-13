@@ -1,1 +1,1 @@
-Welcome to the t2t wiki!
+Welcome to the DeCLUTR wiki!
